@@ -7,9 +7,10 @@ package apq;
 
 public class Entry {
 
+	Heap heap;
 	private int key;
 	private String value;
-	private int indexMin, indexMax, indexLeftChild, indexRightChild, indexParent;
+	private int index, indexL, indexR, indexP;
 	
 	
 	
@@ -34,19 +35,26 @@ public class Entry {
 		return value;
 	}
 	
-	public void setIndexMin(int i) {
-		this.indexMin = i;
+	public void setIndex(int i) { //sets all indexes at once :p
+		this.index = i;
+		this.indexR = this.index*2 + 2;
+		this.indexL = this.index*2 + 1;
+		if(((this.index-1)/2) >= 0)
+			this.indexP = (this.index-1)/2;
+		else this.indexP = 0;
 	}
 	
-	public void setIndexMax(int i) {
-		this.indexMax = i;
+	public int getIndex() {
+		return index;
 	}
-	public int getIndexMin() {
-		return indexMin;
-	}
-	
-	public int getIndexMax() {
-		return indexMax;
+
+	public int getIndexL(){
+		return this.indexL;
 	}
 	
+	public int getIndexR(){ return this.indexR; }
+	
+	public int getIndexP() {
+		return this.indexP;
+	}
 }

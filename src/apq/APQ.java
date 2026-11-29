@@ -9,13 +9,24 @@ public class APQ {
 	
 	public static void main(String args[]) {
 		APQ test = new APQ();
-		test.insert(2, "one");
-		test.insert(5, "two");
-		test.insert(3, "two");
+		test.insert(3, "one");
+		test.insert(6, "two");
 		test.insert(4, "two");
-		test.insert(0, "two");
-
-		System.out.println(test.heap.heap[1].getKey());
+		test.insert(5, "two");
+		test.insert(2, "two");
+		test.insert(7, "two");
+		test.insert(9, "two");
+		test.insert(8, "two");
+		test.insert(10, "two");
+		test.insert(1, "two");
+		test.insert(20, null);
+		test.print();
+		System.out.println("Min heap finished\n");
+		test.toggle();
+		test.print();
+		test.insert(12, null);
+		System.out.println();
+		test.print();
 	}
 	
 	Heap heap;
@@ -26,11 +37,11 @@ public class APQ {
 	
 	
 	public void toggle() {
-		//toggle heap min/max
+		heap.toggle();
 	}
 
-	public void removeTop() {
-		heap.removeTop();
+	public Entry removeTop() {
+		return heap.remove(heap.heap[0]);
 	}
 	
 	public Entry insert(int k, String v){
@@ -40,19 +51,23 @@ public class APQ {
 	}
 	
 	public Entry top() {
-		System.out.println(heap.heap[0].getKey());
 		return heap.heap[0];
 	}
 	
-	public void remove(Entry e) {
-		heap.remove(e);
-		
+	public Entry remove(Entry e) {
+		return heap.remove(e);
 	}
 
 	public int replaceKey(Entry e, int k) {
+		//implement min and max heaps
 		int oldKey = e.getKey();
 		e.setKey(k);
 		
+		if(k < oldKey)
+			heap.upHeap(e);
+		else if (k > oldKey)
+			heap.downHeap(e);
+	
 		return oldKey;
 	}
 	
@@ -62,7 +77,6 @@ public class APQ {
 		
 		return oldValue;
 	}
-	
 	public String state() {
 		if(heap.isMin)
 			return "Min";
@@ -71,14 +85,14 @@ public class APQ {
 	}
 	
 	public boolean isEmpty() {
-		if(heap.isEmpty)
+		if(heap.heap[0] == null)
 			return true;
 		else 
 			return false;
 	}
 	
 	public int size() {
-		return heap.indexLast-1;
+		return heap.firstEmpty;
 	}
 	
 	public Entry peekAt(int n) {
@@ -90,11 +104,12 @@ public class APQ {
 		}
 	}
 	
-	/*
-	 * public Heap mergeHeap(Heap currentHeap, Heap newHeap) {
-	 * 
-	 * Heap mergedHeap = heap.mergeHeap(currentHeap, newHeap);
-	 * 
-	 * return mergedHeap; }
-	 */
+	public void print() {
+		for(int i=0; i<heap.heap.length; i++) {
+			if(heap.heap[i] !=null)
+				System.out.println(heap.heap[i].getKey()+ " key\t"+heap.heap[i].getIndex()+ " index");
+		}
+	}
+	
+	
 }
