@@ -52,7 +52,7 @@ public class Heap{
 		}
 	}
 	
-	public void swap(Entry subject, Entry replacement) {
+	private void swap(Entry subject, Entry replacement) {
 		int indexSubject = subject.getIndex();
 		int indexReplacement = replacement.getIndex();
 		heap[replacement.getIndex()] = subject;
@@ -63,13 +63,32 @@ public class Heap{
 	
 	public Entry remove(Entry e) {
 		Entry removed = e;
+		if(e.getIndex() == firstEmpty -1) {
+			heap[--firstEmpty] = null;
+			lastEmpty = true;
+			return removed;
+		}
+
 		Entry promoted = heap[firstEmpty-1];
 		heap [e.getIndex()] = promoted;
 		promoted.setIndex(e.getIndex());
-		downHeap(promoted);
 		firstEmpty --;
 		heap[firstEmpty] = null;
+		
 
+		if(isMin) {
+			if(promoted.getKey() < e.getKey())
+				upHeap(promoted);
+			else
+				downHeap(promoted);
+		}
+		else {
+			if(promoted.getKey() > e.getKey())
+				upHeap(promoted);
+			else
+				downHeap(promoted);
+		}
+		lastEmpty = true;
 		return removed;
 	}
 	
@@ -77,7 +96,6 @@ public class Heap{
 		if(isMin) {
 			//Makes sure the right child is in range and that both left and child are not null
 			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null && heap[e.getIndexR()] != null && (e.getKey() > heap[e.getIndexL()].getKey() || e.getKey() > heap[e.getIndexR()].getKey())){
-				System.out.println("Dddd");
 					if(e.getKey() > heap[e.getIndexL()].getKey() && e.getKey() > heap[e.getIndexR()].getKey() ){
 						if (heap[e.getIndexL()].getKey() > heap[e.getIndexR()].getKey())
 							swap(e, heap[e.getIndexR()]);
@@ -93,7 +111,6 @@ public class Heap{
 			
 			//For cases where only the left child exists 
 			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null) {
-				System.out.println("in");
 				if(e.getKey() > heap[e.getIndexL()].getKey())
 					swap(e, heap[e.getIndexL()]);
 				else break;
@@ -126,33 +143,42 @@ public class Heap{
 	public void toggle() {
 		if(isMin) {
 			isMin = false;
-			for(int i = 0; i < firstEmpty; i++) {
+			for(int i = 0; i < firstEmpty; i++)
 				downHeap(heap[i]);
-				for(int j=0; j<Math.log(heap.length); j++) {
-					if(heap[j] !=null)
-						System.out.println(heap[j].getKey()+ " key\t"+heap[j].getIndex()+ " index");
-				}
-				System.out.println("one move finished\n\n");
-			}
-			for(int i = 0; i < firstEmpty; i++) {
+			for(int i = 0; i < firstEmpty; i++) 
 				upHeap(heap[i]);
-				for(int j=0; j<Math.log(heap.length); j++) {
-					if(heap[j] !=null)
-						System.out.println(heap[j].getKey()+ " key\t"+heap[j].getIndex()+ " index");
-				}
-				System.out.println("one move finished\n\n");
-			}
 		}
-		else isMin = true;
+		
+		else{
+			isMin = true;
+			for(int i = 0; i < firstEmpty; i++) 
+				downHeap(heap[i]);
+			for(int i = 0; i < firstEmpty; i++) 
+				upHeap(heap[i]);
 		}
+	}
 	
 	
-	public void resize() {
+	private void resize() {
 		Entry [] bigger = new Entry[heap.length * 2];
         for (int i = 0; i < heap.length; i++) {
             bigger [i] = heap[i];
         }
         heap = bigger;	
+	}
+	
+	public void merge(Heap primary, Heap secondary) {
+		Heap merged = new Heap(primary.firstEmpty + secondary.firstEmpty);
+		if(!primary.isMin)
+			merged.isMin = false;
+		for(int i = 0; i < primary.firstEmpty; i++)
+			merged.insert(primary.heap[i]);
+		for(int i = 0; i < secondary.firstEmpty; i++)
+			merged.insert(secondary.heap[i]);
+		
+		primary.heap = merged.heap;
+		primary.firstEmpty = merged.firstEmpty;
+		primary.lastEmpty = merged.lastEmpty;
 	}
 	
 }
