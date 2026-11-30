@@ -22,7 +22,7 @@ public class Heap{
 		firstEmpty = 0;
 	}
 	
-	
+	//Entry inserted at known index then upheap is called. Upheap runs in O(log n) thus insertion is O(1) * O(log n) -> O(log n)
 	public void insert(Entry e){
 		if(lastEmpty) {
 			heap[firstEmpty] = e;
@@ -41,6 +41,7 @@ public class Heap{
 		firstEmpty ++;
 	}
 	
+	//O(log n) time since at most it swaps O(log n) times up the height of the tree 
 	public void upHeap(Entry e) {
 		if(isMin) {
 			while(e.getKey() < heap[e.getIndexP()].getKey()) 
@@ -52,6 +53,7 @@ public class Heap{
 		}
 	}
 	
+	//O(1) time since we know the index of all entries involved
 	private void swap(Entry subject, Entry replacement) {
 		int indexSubject = subject.getIndex();
 		int indexReplacement = replacement.getIndex();
@@ -61,6 +63,7 @@ public class Heap{
 		replacement.setIndex(indexSubject);
 	}
 	
+	//We have the index of the entry we're removing and then we call downHeap. Thus it is O(1) * O(log n)
 	public Entry remove(Entry e) {
 		Entry removed = e;
 		if(e.getIndex() == firstEmpty -1) {
@@ -92,7 +95,9 @@ public class Heap{
 		return removed;
 	}
 	
+	//At most the promoted node is swapped down the height of the tree which is O(log n) thus downHeap is O(log n)
 	public void downHeap(Entry e) {
+		//downHeap for when the heap is a min heap
 		if(isMin) {
 			//Makes sure the right child is in range and that both left and child are not null
 			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null && heap[e.getIndexR()] != null && (e.getKey() > heap[e.getIndexL()].getKey() || e.getKey() > heap[e.getIndexR()].getKey())){
@@ -117,6 +122,7 @@ public class Heap{
 			}
 		}
 		
+		//downHeap for when the heap is a max heap
 		else {
 			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null && heap[e.getIndexR()] != null && (e.getKey() < heap[e.getIndexL()].getKey() || e.getKey() < heap[e.getIndexR()].getKey())){
 					if(e.getKey() < heap[e.getIndexL()].getKey() && e.getKey() < heap[e.getIndexR()].getKey() ){
@@ -139,10 +145,12 @@ public class Heap{
 			}
 		}
 	
-	
-	public void toggle() {
+	//we do nlogn operations and then separately do another nlogn operations thus -> O(nlogn)
+ 	public void toggle() {
 		if(isMin) {
 			isMin = false;
+			//try doing for(Entry e : heap)
+				//downheap(e)
 			for(int i = 0; i < firstEmpty; i++)
 				downHeap(heap[i]);
 			for(int i = 0; i < firstEmpty; i++) 
@@ -158,7 +166,7 @@ public class Heap{
 		}
 	}
 	
-	
+	//runs in O(n) time. Auxiliary space O(n)
 	private void resize() {
 		Entry [] bigger = new Entry[heap.length * 2];
         for (int i = 0; i < heap.length; i++) {
@@ -167,6 +175,7 @@ public class Heap{
         heap = bigger;	
 	}
 	
+	//do O(log n) insertions n times so O(nlogn) then do O(log m) insertions m times thus -> O((n+m)log(n+m))
 	public void merge(Heap primary, Heap secondary) {
 		Heap merged = new Heap(primary.firstEmpty + secondary.firstEmpty);
 		if(!primary.isMin)

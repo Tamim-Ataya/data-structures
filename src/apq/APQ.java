@@ -10,11 +10,17 @@ public class APQ {
 	public static void main(String args[]) {
 		APQ test = new APQ();
 		test.insert(1, "one");
-		test.insert(5, "two");
-		test.remove(test.heap.heap[1]);
-		test.insert(3, null);
+		test.insert(2, null);
+		test.insert(4, null);
+		test.insert(12, null);
+		test.insert(14, null);
+		test.insert(0, null);
+		test.insert(32, null);
 		test.print();
 		System.out.println();
+		test.toggle();
+		test.print();
+
 	
 	}
 
