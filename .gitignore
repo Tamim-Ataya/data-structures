@@ -2,3 +2,5 @@
 .classpath
 .project
 .settings
+/src/apq/APQConsole.java
+/src/apq/APQExamples.java

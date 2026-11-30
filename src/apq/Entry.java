@@ -1,16 +1,14 @@
 package apq;
 
-
-//Entry class will handle Entry objects. Each object has vars Key, Value, indexMin, indexMax
-//Accessor methods.
-
+//Student: Tamim Abusamhadaneh (40230282)
+//Handles Entry objects just a bunch of getters and setters nothing to add to here
 
 public class Entry {
 
 	Heap heap;
 	private int key;
 	private String value;
-	private int index, indexL, indexR, indexP;
+	private int index, indexL, indexR, indexP;		//indexL is left child indexR is right child indexP is parent
 	
 	
 	
@@ -35,9 +33,9 @@ public class Entry {
 		return value;
 	}
 	
-	public void setIndex(int i) { //sets all indexes at once :p
+	public void setIndex(int i) { 						//Sets entries index and the index of its parents, left, and right child at once :p
 		this.index = i;
-		this.indexR = this.index*2 + 2;
+		this.indexR = this.index*2 + 2;									
 		this.indexL = this.index*2 + 1;
 		if(((this.index-1)/2) >= 0)
 			this.indexP = (this.index-1)/2;
@@ -52,7 +50,9 @@ public class Entry {
 		return this.indexL;
 	}
 	
-	public int getIndexR(){ return this.indexR; }
+	public int getIndexR(){ 
+		return this.indexR; 
+	}
 	
 	public int getIndexP() {
 		return this.indexP;

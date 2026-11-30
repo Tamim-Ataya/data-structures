@@ -1,44 +1,22 @@
 package apq;
 
-//main ADT i suppose still to be decided if i use one heap amd toggle it whenever necessary or have 2 heaps a min and max.
-//I think 1 heap only because having 2 heaps and preforming every operation on both is too much
-//2 heaps only better when actually using toggle operation dont know how many times though.
-//To access my entries data i need to first get them 
+//Student: Tamim Abusamhadaneh (40230282)
+
+//Create Heap object then calls methods 
+//yeah nothing much happens here ngl just calls to methods in Heap class. Some unique methods like replaceKey but thats about it :p
+//I guess this is what an ADT is idk
 
 public class APQ {
-
+	
 	public static void main(String args[]) {
 		APQ test = new APQ();
-		test.insert(1, "one");
-		test.insert(2, null);
+		test.insert(1, null);
+		test.insert(0, null);
 		test.insert(4, null);
-		test.insert(12, null);
-		test.insert(14, null);
-		test.insert(0, null);
-		test.insert(32, null);
-		test.insert(13, null);
-		test.insert(34, null);
-		test.insert(0, null);
-		test.insert(55, null);
-		test.print();
-		System.out.println();
-		test.toggle();
-		test.print();
-		test.toggle();
-		System.out.println();
-		test.print();
-//		System.out.println();
-//		test.toggle();
-//		test.print();
-//		test.toggle();
-//		System.out.println();
-//		test.print();
-
-	
+		System.out.println(test.peekAt(2));
 	}
-
 	Heap heap;
-
+	
 	public APQ() {
 		this.heap = new Heap();
 	}
@@ -70,15 +48,14 @@ public class APQ {
 
 	public int replaceKey(Entry e, int k) {
 		int oldKey = e.getKey();
-		if (heap.isMin) {// implement min and max heaps
-			e.setKey(k);
-
+		e.setKey(k);
+		if (heap.isMin) {
 			if (k < oldKey)
 				heap.upHeap(e);
-			else if (k > oldKey)
+			else if (k > oldKey)					//Replaces key then checks if heap is min/max, then checks if the new key is bigger/smaller and acts accordingly
 				heap.downHeap(e);
-		} else {
-			e.setKey(k);
+		} 
+		else {
 
 			if (k > oldKey)
 				heap.upHeap(e);
@@ -114,24 +91,26 @@ public class APQ {
 	}
 
 	public Entry peekAt(int n) {
-		if (n < heap.heap.length && n >= 0)
-			return heap.heap[n];
+		if (n < heap.heap.length && n >= 0) {
+			return heap.peekAt(n);
+		}
+			
 		else {
 			System.out.println("Error n out of bounds");
+			System.exit(0);
 			return null;
 		}
 	}
 
+	public void merge(APQ secondary) { 
+		heap.merge(this.heap, secondary.heap); 
+	}
+	
 	public void print() {
-		for (int i = 0; i < heap.heap.length; i++) {
+		for (int i = 0; i < heap.heap.length; i++) {															
 			if (heap.heap[i] != null)
 				System.out.println(heap.heap[i].getKey() + " key\t\t" + heap.heap[i].getIndex() + " index");
 		}
+		System.out.println();
 	}
-
-	public void merge() { 
-		heap.merge(heap, heap); 
-	}
-	 
-
 }
