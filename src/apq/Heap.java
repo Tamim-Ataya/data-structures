@@ -99,7 +99,7 @@ public class Heap{
 	public void downHeap(Entry e) {
 		//downHeap for when the heap is a min heap
 		if(isMin) {
-			//Makes sure the right child is in range and that both left and child are not null
+			//Makes sure the right child is in range and that both left and child are not null and the key is bigger than one of its children 
 			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null && heap[e.getIndexR()] != null && (e.getKey() > heap[e.getIndexL()].getKey() || e.getKey() > heap[e.getIndexR()].getKey())){
 					if(e.getKey() > heap[e.getIndexL()].getKey() && e.getKey() > heap[e.getIndexR()].getKey() ){
 						if (heap[e.getIndexL()].getKey() > heap[e.getIndexR()].getKey())
@@ -111,14 +111,11 @@ public class Heap{
 						swap(e, heap[e.getIndexL()]);
 					else 
 						swap(e, heap[e.getIndexR()]);
-					break;
-	 		}
+	 		 }
 			
-			//For cases where only the left child exists 
-			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null) {
-				if(e.getKey() > heap[e.getIndexL()].getKey())
+			//For cases where only the left child exists and the key is bigegr than it
+			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null && e.getKey() > heap[e.getIndexL()].getKey()) {
 					swap(e, heap[e.getIndexL()]);
-				else break;
 			}
 		}
 		
@@ -135,37 +132,28 @@ public class Heap{
 						swap(e, heap[e.getIndexL()]);
 					else 
 						swap(e, heap[e.getIndexR()]);
-				
 				}
-	 		}
-			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null) {
-				if(e.getKey() > heap[e.getIndexL()].getKey())
+			while(e.getIndexR() < firstEmpty+1 && heap[e.getIndexL()] != null && e.getKey() < heap[e.getIndexL()].getKey()) {
 					swap(e, heap[e.getIndexL()]);
-				else break;
 			}
 		}
-	
+	}
+		
 	//we do nlogn operations and then separately do another nlogn operations thus -> O(nlogn)
  	public void toggle() {
+ 		System.out.println(firstEmpty+" tress");
 		if(isMin) {
 			isMin = false;
-			//try doing for(Entry e : heap)
-				//downheap(e)
-			for(int i = 0; i < firstEmpty; i++)
+			for(int i = (firstEmpty/2) -1; i >= 0; i--) 
 				downHeap(heap[i]);
-			for(int i = 0; i < firstEmpty; i++) 
-				upHeap(heap[i]);
-		}
-		
+			}
 		else{
 			isMin = true;
-			for(int i = 0; i < firstEmpty; i++) 
+			for(int i = (firstEmpty/2) -1; i >= 0; i--)
 				downHeap(heap[i]);
-			for(int i = 0; i < firstEmpty; i++) 
-				upHeap(heap[i]);
 		}
-	}
-	
+ 	}
+ 	
 	//runs in O(n) time. Auxiliary space O(n)
 	private void resize() {
 		Entry [] bigger = new Entry[heap.length * 2];

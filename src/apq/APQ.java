@@ -16,10 +16,23 @@ public class APQ {
 		test.insert(14, null);
 		test.insert(0, null);
 		test.insert(32, null);
+		test.insert(13, null);
+		test.insert(34, null);
+		test.insert(0, null);
+		test.insert(55, null);
 		test.print();
 		System.out.println();
 		test.toggle();
 		test.print();
+		test.toggle();
+		System.out.println();
+		test.print();
+//		System.out.println();
+//		test.toggle();
+//		test.print();
+//		test.toggle();
+//		System.out.println();
+//		test.print();
 
 	
 	}
