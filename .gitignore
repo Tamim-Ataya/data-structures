@@ -2,5 +2,9 @@
 .classpath
 .project
 .settings
+<<<<<<< HEAD
 /src/apq/APQConsole.java
 /src/apq/APQExamples.java
+=======
+/src/stackADT/*.class
+>>>>>>> 98a0cb8 (finished stackADT)
